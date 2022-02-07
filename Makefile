@@ -32,8 +32,11 @@ clean:
 fclean: clean
 	rm -f $(NAME)
 
-exec:
+exe:
 	gcc -L./ -o $(NAME_EXEC) src/main.c -l$(NAME_EXEC)
+
+fclean_bis: fclean
+	rm -f $(NAME_EXEC)
 
 re:	fclean all
 
