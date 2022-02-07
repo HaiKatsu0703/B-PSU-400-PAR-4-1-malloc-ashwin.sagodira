@@ -1,3 +1,4 @@
 src/*.o
 libmy_malloc.so
 my_malloc
+src/main.c
