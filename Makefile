@@ -19,6 +19,8 @@ LIB	=	-L./lib/my -lmy
 
 NAME = libmy_malloc.so
 
+NAME_EXEC = my_malloc
+
 $(NAME):	$(OBJ)
 		gcc -shared -o $(NAME) $(OBJ)
 
@@ -29,6 +31,9 @@ clean:
 
 fclean: clean
 	rm -f $(NAME)
+
+exec:
+	gcc -L./ -o $(NAME_EXEC) src/main.c -l$(NAME_EXEC)
 
 re:	fclean all
 
