@@ -6,10 +6,10 @@
 */
 
 #include <stdio.h>
-#include "malloc.h"
+#include "my_malloc.h"
 
 void *malloc (size_t size)
 {
-    printf("MALLOC");
+    //printf("Flying cats are the best!!!\n");
     return NULL;
 }

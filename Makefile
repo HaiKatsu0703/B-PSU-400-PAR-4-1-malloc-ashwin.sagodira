@@ -9,7 +9,8 @@ SRC	=	src/malloc.c	\
 		src/calloc.c	\
 		src/realloc.c	\
 		src/reallocarray.c	\
-		src/free.c
+		src/free.c	\
+		src/test.c
 
 OBJ = $(SRC:.c=.o)
 
@@ -33,7 +34,12 @@ fclean: clean
 	rm -f $(NAME)
 
 exe:
-	gcc -L./ -o $(NAME_EXEC) src/main.c -l$(NAME_EXEC)
+	rm -f $(NAME_EXEC)
+	gcc -L./ -o $(NAME_EXEC) src/main.c -l$(NAME_EXEC) -ldl -g $(CFLAGS)
+
+normal:
+	rm -f $(NAME_EXEC)
+	gcc -o $(NAME_EXEC) src/main.c -g $(CFLAGS)
 
 fclean_bis: fclean
 	rm -f $(NAME_EXEC)
