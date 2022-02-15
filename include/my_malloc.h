@@ -20,10 +20,6 @@ typedef struct metadata_s
     struct metadata_s *prev;
 }metadata_t;
 
-
-unsigned int int_list_get_size (metadata_t *list);
-bool int_list_add_elem_at_back (metadata_t **list, int elem);
-
 void *malloc (size_t size);
 void free (void *ptr);
 void *calloc (size_t nmemb, size_t size);

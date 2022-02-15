@@ -18,7 +18,9 @@ void *malloc (size_t size)
     
     for (i; i <= size; i=i*2);
     size = i;
-    test = sbrk(sizeof(metadata_t) + size);
-    write(1, "MALLOC\n", 8);
+    sbrk(sizeof(metadata_t));
+    test = sbrk(0);
+    sbrk(size);
+    //write(1, "MALLOC ", 8);
     return test;
 }
