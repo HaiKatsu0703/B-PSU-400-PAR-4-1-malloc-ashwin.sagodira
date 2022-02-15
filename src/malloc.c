@@ -6,10 +6,11 @@
 */
 
 #include <stdio.h>
+#include <unistd.h>
 #include "my_malloc.h"
 
 void *malloc (size_t size)
 {
-    //printf("Flying cats are the best!!!\n");
-    return NULL;
+    void *test = sbrk(sizeof(node_t) + size);
+    return test;
 }

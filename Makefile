@@ -9,8 +9,7 @@ SRC	=	src/malloc.c	\
 		src/calloc.c	\
 		src/realloc.c	\
 		src/reallocarray.c	\
-		src/free.c	\
-		src/test.c
+		src/free.c
 
 OBJ = $(SRC:.c=.o)
 
@@ -23,7 +22,7 @@ NAME = libmy_malloc.so
 NAME_EXEC = my_malloc
 
 $(NAME):	$(OBJ)
-		gcc -shared -o $(NAME) $(OBJ)
+		gcc -shared -o $(NAME) -fPIC $(OBJ)
 
 all:	$(NAME)
 
