@@ -11,18 +11,18 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-typedef struct node_s 
+typedef struct metadata_s
 {
     int data;
     int size;
-    struct node_s *next;
-    struct node_s *prev;
-}node_t;
+    int times;
+    struct metadata_s *next;
+    struct metadata_s *prev;
+}metadata_t;
 
 
-unsigned int int_list_get_size (node_t *list);
-bool int_list_add_elem_at_front (node_t **list, int elem);
-bool int_list_add_elem_at_back (node_t **list, int elem);
+unsigned int int_list_get_size (metadata_t *list);
+bool int_list_add_elem_at_back (metadata_t **list, int elem);
 
 void *malloc (size_t size);
 void free (void *ptr);
