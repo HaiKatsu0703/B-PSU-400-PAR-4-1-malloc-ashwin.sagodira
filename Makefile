@@ -22,7 +22,7 @@ NAME = libmy_malloc.so
 NAME_EXEC = my_malloc
 
 $(NAME):	$(OBJ)
-		gcc -shared -o $(NAME) -fPIC $(OBJ)
+		gcc -shared -fPIC -o $(NAME) $(SRC) $(CFLAGS)
 
 all:	$(NAME)
 

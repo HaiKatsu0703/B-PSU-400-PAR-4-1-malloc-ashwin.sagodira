@@ -14,11 +14,12 @@
 typedef struct metadata_s
 {
     int data;
-    int size;
-    int times;
+    size_t size;
+    void *ptr;
     struct metadata_s *next;
     struct metadata_s *prev;
 }metadata_t;
+
 
 void *malloc (size_t size);
 void free (void *ptr);
