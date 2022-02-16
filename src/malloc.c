@@ -11,7 +11,7 @@
 
 metadata_t *metadata;
 
-void init()
+void init(size_t size)
 {
     metadata = sbrk(0);
     sbrk(sizeof(metadata_t));
@@ -24,11 +24,12 @@ void *malloc (size_t size)
 {
     void *test = NULL;
 
-    init();
-    for (metadata->size; metadata->size <= size;
+    init(size);
+    for (metadata->size; metadata->size < size;
     metadata->size=metadata->size*2);
     sbrk(sizeof(metadata_t));
-    test = sbrk(0);
     sbrk(metadata->size);
+    brk(metadata->ptr+metadata->size);
+    //write(1, ".\n", 3);
     return test;
 }
