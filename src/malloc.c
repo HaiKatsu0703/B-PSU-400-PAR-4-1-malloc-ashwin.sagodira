@@ -47,6 +47,6 @@ void *malloc (size_t size)
     sbrk(sizeof(metadata_t));
     sbrk(metadata->size);
     brk(metadata->ptr+metadata->size);
-    write(1, ".\n", 3);
+    //write(1, ".\n", 3);
     return test;
 }
