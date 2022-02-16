@@ -12,24 +12,41 @@
 metadata_t *metadata;
 
 void init(size_t size)
-{
+{ 
+    metadata_t *curr = sbrk(sizeof(metadata_t));
+    
     metadata = sbrk(0);
     sbrk(sizeof(metadata_t));
-    metadata->size = 1;
-    metadata->ptr = sbrk(0);
-    metadata->next = NULL;
+
+    curr = sbrk(0);
+    for (curr->size = 1; curr->size < size;
+    curr->size=curr->size*2);
+    curr->ptr = sbrk(0);
+    curr->data = 1;
+    curr->next = NULL;
+    if (metadata == NULL) {
+        metadata->next = curr;
+        curr->prev = NULL;
+    }
+    else {
+    while (metadata->next != NULL)
+        metadata = metadata->next;
+    metadata->next = curr;
+    curr->prev = metadata;
+    }
 }
 
 void *malloc (size_t size)
 {
     void *test = NULL;
 
+    if (metadata != NULL)
+        while (metadata->next != NULL)
+            metadata = metadata->next;
     init(size);
-    for (metadata->size; metadata->size < size;
-    metadata->size=metadata->size*2);
     sbrk(sizeof(metadata_t));
     sbrk(metadata->size);
     brk(metadata->ptr+metadata->size);
-    //write(1, ".\n", 3);
+    write(1, ".\n", 3);
     return test;
 }
