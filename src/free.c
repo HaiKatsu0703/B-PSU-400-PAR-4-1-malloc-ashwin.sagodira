@@ -8,8 +8,8 @@
 #include <stdio.h>
 #include "my_malloc.h"
 
-//void free(void *ptr)
-//{
-//    //printf("FREE\n");
-//    return;
-//}
+void free(void *ptr)
+{
+    //printf("FREE\n");
+    return;
+}
