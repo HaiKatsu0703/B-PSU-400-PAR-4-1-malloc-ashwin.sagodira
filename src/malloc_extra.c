@@ -8,18 +8,34 @@
 #include <unistd.h>
 #include "my_malloc.h"
 
+int how_many_pages(size_t size)
+{
+    int i = 1;
+    int min = size;
+    int count = 8192;
+
+    for (i; count < min; i++, count += 8192);
+    return i;
+}
+
 metadata_t *re_extand_page(metadata_t *curr)
 {
     size_t min = 0;
     int block = curr->block;
     int size = curr->size;
+    int count = 0;
 
     if ((block - size) <= 0) {
-        curr->block = 8192;
-        sbrk(8192);
+        count = how_many_pages(curr->size + sizeof(metadata_t));
+        sbrk(8192*count);
+        curr->block = (8192*count) - (curr->size + sizeof(metadata_t));
+        curr->full_size = 8192 - curr->block;
+        return curr;
     }
     else
         curr->block -= curr->size + sizeof(metadata_t);
+    if (curr->full_size >= 8192)
+        curr->full_size = curr->size + sizeof(metadata_t);
     return curr;
 }
 

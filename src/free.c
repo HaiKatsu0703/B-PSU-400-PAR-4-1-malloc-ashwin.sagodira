@@ -17,7 +17,7 @@ void free(void *ptr)
     //    metadata = metadata->next;
     //brk(metadata->ptr-metadata->size);
     //if (metadata->free == false)
-    //    printf("FREE\n");
+    //printf("FREE\n");
     //sbrk(-metadata->size);
     //metadata->free = true;
     return;

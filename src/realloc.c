@@ -10,6 +10,5 @@
 
 void *realloc (void *ptr, size_t size)
 {
-    //printf("realloc");
     return NULL;
 }
