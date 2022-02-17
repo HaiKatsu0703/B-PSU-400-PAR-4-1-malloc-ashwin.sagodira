@@ -13,13 +13,15 @@
 
 typedef struct metadata_s
 {
-    int data;
+    bool free;
     size_t size;
+    size_t block;
     void *ptr;
     struct metadata_s *next;
     struct metadata_s *prev;
 }metadata_t;
 
+extern metadata_t *metadata;
 
 void *malloc (size_t size);
 void free (void *ptr);
@@ -27,5 +29,7 @@ void *calloc (size_t nmemb, size_t size);
 void *realloc (void *ptr, size_t size);
 void *reallocarray (void *ptr, size_t nmemb, size_t size);
 
+metadata_t *re_extand_page(metadata_t *curr);
+metadata_t *best_fit(size_t size);
 
 #endif /* !MALLOC_H_ */

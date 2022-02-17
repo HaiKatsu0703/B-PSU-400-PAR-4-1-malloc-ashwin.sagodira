@@ -9,7 +9,8 @@ SRC	=	src/malloc.c	\
 		src/calloc.c	\
 		src/realloc.c	\
 		src/reallocarray.c	\
-		src/free.c
+		src/free.c	\
+		src/malloc_extra.c
 
 OBJ = $(SRC:.c=.o)
 

@@ -6,10 +6,19 @@
 */
 
 #include <stdio.h>
+#include <unistd.h>
 #include "my_malloc.h"
+
+metadata_t *metadata;
 
 void free(void *ptr)
 {
-    //printf("FREE\n");
+    //while (metadata->ptr == ptr)
+    //    metadata = metadata->next;
+    //brk(metadata->ptr-metadata->size);
+    //if (metadata->free == false)
+    //    printf("FREE\n");
+    //sbrk(-metadata->size);
+    //metadata->free = true;
     return;
 }
