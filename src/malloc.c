@@ -40,13 +40,13 @@ void *malloc (size_t size)
 {
     void *test = NULL;
 
+    init(size);
     if (metadata != NULL)
         while (metadata->next != NULL)
             metadata = metadata->next;
-    init(size);
     sbrk(sizeof(metadata_t));
+    // brk(metadata->ptr+metadata->size);
     sbrk(metadata->size);
-    brk(metadata->ptr+metadata->size);
     //write(1, ".\n", 3);
     return test;
 }
