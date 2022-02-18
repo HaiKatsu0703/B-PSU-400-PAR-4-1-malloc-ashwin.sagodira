@@ -1,6 +1,8 @@
 .vscode
+a.out
 src/*.o
 src/main.c
+src/mouli.c
 libmy_malloc.so
 my_malloc
 for_me

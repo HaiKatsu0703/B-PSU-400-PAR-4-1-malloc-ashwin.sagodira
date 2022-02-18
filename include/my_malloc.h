@@ -24,6 +24,9 @@ typedef struct metadata_s
 
 extern metadata_t *metadata;
 
+void	my_putchar(char c);
+int     my_put_nbr(int n);
+
 void *malloc (size_t size);
 void free (void *ptr);
 void *calloc (size_t nmemb, size_t size);
