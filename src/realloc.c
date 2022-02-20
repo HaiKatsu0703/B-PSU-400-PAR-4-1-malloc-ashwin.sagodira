@@ -36,8 +36,7 @@ void *init_realloc(void *ptr, size_t size)
     while (metadata->ptr != ptr )
         metadata = metadata->prev;
     new = size - metadata->size;
-    for (tmp = 1; tmp <= new + metadata->size;
-    tmp=tmp*2);
+    for (tmp = 1; tmp <= new + metadata->size; tmp = tmp*2);
     add = tmp - metadata->size;
     change_alloc_total(add);
     metadata->size = tmp;
