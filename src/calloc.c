@@ -12,5 +12,10 @@
 
 void *calloc (size_t nmemb, size_t size)
 {
-    return NULL;
+    void *test = NULL;
+    size_t full_size = 0;
+
+    full_size = nmemb * size;
+    test = malloc (full_size);
+    return test;
 }
