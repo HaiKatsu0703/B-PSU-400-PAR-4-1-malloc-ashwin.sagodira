@@ -23,9 +23,6 @@ typedef struct metadata_s
 
 extern metadata_t *metadata;
 
-void	my_putchar(char c);
-int     my_put_nbr(int n);
-
 void *malloc (size_t size);
 void free (void *ptr);
 void *calloc (size_t nmemb, size_t size);
@@ -35,5 +32,7 @@ void *reallocarray (void *ptr, size_t nmemb, size_t size);
 metadata_t *re_extand_page(metadata_t *curr);
 bool best_fit(size_t size);
 int how_many_pages(size_t size);
+void *init_realloc(void *ptr, size_t size);
+void change_alloc_total(size_t add);
 
 #endif /* !MALLOC_H_ */
