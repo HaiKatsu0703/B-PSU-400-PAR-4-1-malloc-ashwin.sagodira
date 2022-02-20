@@ -42,16 +42,11 @@ metadata_t *re_extand_page(metadata_t *curr)
 bool best_fit(size_t size)
 {
     while (metadata != NULL) {
-        //if (metadata->free == true && metadata->size >= size)
-        //    write(1, "c'est libre\n", 14);
+        if (metadata->free == true && metadata->size >= size) {
+            metadata->free = false;
+            return true;
+        }
         metadata = metadata->next;
     }
-    //
-    //metadata->free = false;
-    //
-    //  remplir manuellement la metadata
-    //
-    //
-    //}
     return false;
 }

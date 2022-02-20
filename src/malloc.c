@@ -64,22 +64,10 @@ void *malloc (size_t size)
     if (size <= 0)
         return test;
     init(size);
-    //my_put_nbr(size);
-    //write(1, " ", 2);
-    //my_put_nbr(metadata->size);
-    //write(1, "\n", 2);
-    //if (metadata != NULL)
-    //    while (metadata->next != NULL)
-    //        metadata = metadata->next;
-    //if (!metadata->ptr)
-    //    test = sbrk(metadata->size);
-    //else
-    //    test = metadata->ptr;
-    if (metadata->free == true) {
-        my_put_nbr(metadata->size);
-        write(1, "yo\n", 4);
-    }
-    test = sbrk(metadata->size);
+    if (!metadata->ptr)
+        test = sbrk(metadata->size);
+    else
+        test = metadata->ptr;
     metadata->ptr = test;
     return test;
 }
