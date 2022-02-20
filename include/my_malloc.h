@@ -34,7 +34,7 @@ void *realloc (void *ptr, size_t size);
 void *reallocarray (void *ptr, size_t nmemb, size_t size);
 
 metadata_t *re_extand_page(metadata_t *curr);
-metadata_t *best_fit(size_t size);
+bool best_fit(size_t size);
 int how_many_pages(size_t size);
 
 #endif /* !MALLOC_H_ */

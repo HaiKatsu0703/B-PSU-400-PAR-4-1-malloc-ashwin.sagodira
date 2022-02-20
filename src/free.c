@@ -13,10 +13,15 @@ metadata_t *metadata;
 
 void free(void *ptr)
 {
-    while (metadata->ptr != ptr)
+    int i = 0;
+    while (metadata->ptr != ptr) {
+        i++;
         metadata = metadata->prev;
+    }
     if (metadata->ptr != ptr || metadata->free == true)
         return;
     metadata->free = true;
+    for(int z = 0; z != i - 1; z++)
+        metadata = metadata->next;
     return;
 }

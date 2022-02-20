@@ -26,8 +26,8 @@ metadata_t *malloc_plus(metadata_t *curr)
     metadata_t *prev = metadata;
     metadata_t *last = metadata;
 
-    while (metadata != NULL)
-        metadata = metadata->next;
+    if ((best_fit(curr->size)) == true)
+        return curr;
     curr->block = prev->block;
     curr->full_size = prev->size + prev->full_size + sizeof(metadata_t);
     curr = re_extand_page(curr);
@@ -64,9 +64,21 @@ void *malloc (size_t size)
     if (size <= 0)
         return test;
     init(size);
-    if (metadata != NULL)
-        while (metadata->next != NULL)
-            metadata = metadata->next;
+    //my_put_nbr(size);
+    //write(1, " ", 2);
+    //my_put_nbr(metadata->size);
+    //write(1, "\n", 2);
+    //if (metadata != NULL)
+    //    while (metadata->next != NULL)
+    //        metadata = metadata->next;
+    //if (!metadata->ptr)
+    //    test = sbrk(metadata->size);
+    //else
+    //    test = metadata->ptr;
+    if (metadata->free == true) {
+        my_put_nbr(metadata->size);
+        write(1, "yo\n", 4);
+    }
     test = sbrk(metadata->size);
     metadata->ptr = test;
     return test;
