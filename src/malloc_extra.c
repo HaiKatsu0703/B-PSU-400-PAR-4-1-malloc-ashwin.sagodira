@@ -26,16 +26,13 @@ metadata_t *re_extand_page(metadata_t *curr)
     int count = 0;
 
     if ((block - size) <= 0) {
-        count = how_many_pages(curr->size + sizeof(metadata_t));
+        count = how_many_pages(curr->size);
         sbrk(8192*count);
-        curr->block = (8192*count) - (curr->size + sizeof(metadata_t));
-        curr->full_size = 8192 - curr->block;
+        curr->block = (8192*count) - (curr->size);
         return curr;
     }
     else
-        curr->block -= curr->size + sizeof(metadata_t);
-    if (curr->full_size >= 8192)
-        curr->full_size = curr->size + sizeof(metadata_t);
+        curr->block -= curr->size;
     return curr;
 }
 

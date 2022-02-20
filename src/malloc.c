@@ -16,7 +16,6 @@ metadata_t *if_null(metadata_t *curr)
     count = how_many_pages(curr->size + sizeof(metadata_t));
     curr->ptr = sbrk(8192*count);
     curr->block = (8192*count) - curr->size;
-    curr->full_size = curr->size + sizeof(metadata_t);
     return curr;
 }
 
@@ -29,7 +28,6 @@ metadata_t *malloc_plus(metadata_t *curr)
     if ((best_fit(curr->size)) == true)
         return curr;
     curr->block = prev->block;
-    curr->full_size = prev->size + prev->full_size + sizeof(metadata_t);
     curr = re_extand_page(curr);
     curr->prev = prev;
     last->next = curr;

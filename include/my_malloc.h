@@ -16,7 +16,6 @@ typedef struct metadata_s
     bool free;
     size_t size;
     size_t block;
-    size_t full_size;
     void *ptr;
     struct metadata_s *next;
     struct metadata_s *prev;

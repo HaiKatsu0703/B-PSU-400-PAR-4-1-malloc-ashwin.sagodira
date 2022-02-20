@@ -37,9 +37,9 @@ exe:
 	rm -f $(NAME_EXEC)
 	gcc -L./ -o $(NAME_EXEC) src/main.c -l$(NAME_EXEC) -ldl -g $(CFLAGS)
 
-normal:
+malloc:
 	rm -f $(NAME_EXEC)
-	gcc -o $(NAME_EXEC) src/main.c -g $(CFLAGS)
+	gcc -L./ -o $(NAME_EXEC) test_malloc_free.c -l$(NAME_EXEC) -ldl -g $(CFLAGS)
 
 fclean_bis: fclean
 	rm -f $(NAME_EXEC)
