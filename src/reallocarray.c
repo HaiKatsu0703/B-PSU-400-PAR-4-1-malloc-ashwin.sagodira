@@ -10,5 +10,12 @@
 
 void *reallocarray (void *ptr, size_t nmemb, size_t size)
 {
-    return NULL;
+    void *test = NULL;
+    size_t full_size = 0;
+
+    if (size <= 0)
+        return test;
+    full_size = nmemb * size;
+    test = init_realloc(ptr, full_size);
+    return test;
 }
