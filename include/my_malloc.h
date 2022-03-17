@@ -11,8 +11,7 @@
 #include <stddef.h>
 #include <stdbool.h>
 
-typedef struct metadata_s
-{
+typedef struct metadata_s {
     bool free;
     size_t size;
     size_t block;

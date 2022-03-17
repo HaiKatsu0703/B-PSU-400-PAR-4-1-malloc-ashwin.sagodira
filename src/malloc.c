@@ -14,8 +14,8 @@ metadata_t *if_null(metadata_t *curr)
     int count = 0;
 
     count = how_many_pages(curr->size + sizeof(metadata_t));
-    curr->ptr = sbrk(8192*count);
-    curr->block = (8192*count) - curr->size;
+    curr->ptr = sbrk(8192 * count);
+    curr->block = (8192 * count) - curr->size;
     return curr;
 }
 
@@ -43,7 +43,8 @@ void init(size_t size)
 
     metadata == NULL ? i = 1 : 0;
     for (curr->size = 1; curr->size <= size + sizeof(metadata_t);
-    curr->size=curr->size*2);
+    curr->size = curr->size * 2);
+    size == 0 ? curr->size = 0 : 0;
     curr->free = false;
     curr->next = NULL;
     if (i == 1) {
@@ -51,15 +52,17 @@ void init(size_t size)
         metadata->next = NULL;
         metadata->prev = NULL;
     }
-    else
+    else {
         malloc_plus(curr);
+    }
 }
 
 void *malloc (size_t size)
 {
     void *test = NULL;
+    size_t zero = 0;
 
-    if (size <= 0)
+    if (size < zero)
         return test;
     init(size);
     if (!metadata->ptr)

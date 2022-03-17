@@ -27,8 +27,8 @@ metadata_t *re_extand_page(metadata_t *curr)
 
     if ((block - size) <= 0) {
         count = how_many_pages(curr->size);
-        sbrk(8192*count);
-        curr->block = (8192*count) - (curr->size);
+        sbrk(8192 * count);
+        curr->block = (8192 * count) - (curr->size);
         return curr;
     }
     else

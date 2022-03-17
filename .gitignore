@@ -7,3 +7,4 @@ libmy_malloc.so
 my_malloc
 for_me
 test_malloc_free.c
+main.c
